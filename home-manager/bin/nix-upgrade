@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+# 更新 flake.lock
+nix flake update --flake ~/.config/home-manager
+
+# 重新构建 == rebuild
+home-manager switch --flake ~/.config/home-manager#$(uname -m)

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+# 由于加了 programs.home-manager.enable = true; 以后修改配置，只需要执行
+home-manager switch --flake ~/.config/home-manager#$(uname -m)
