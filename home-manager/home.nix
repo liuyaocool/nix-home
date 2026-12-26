@@ -1,16 +1,16 @@
 { config, pkgs, ... }:
 {
     imports = [
-
+		./modules/git.nix
+		#./modules/home.nix
+		./modules/pkgs.nix
+		./modules/shell.nix
+		./modules/vim.nix
     ];
+    
     home.username = "liuyao";
     home.homeDirectory = "/home/liuyao";
-
     home.stateVersion = "26.11";
-
-    home.packages = with pkgs; [
-
-    ];
 
     # 把 home-manager 命令安装到你的用户环境里，方便以后直接运行
     # home-manager switch 默认查找 ~/.config/home-manager/flake.nix 下的当前用户名的配置

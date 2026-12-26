@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 
 # 由于加了 programs.home-manager.enable = true; 以后修改配置，只需要执行
-home-manager switch --flake ~/.config/home-manager#$(uname -m)
+# home-manager switch --flake ~/.config/home-manager#$(uname -m)
+# "path:$HOME" 不必在git管理就能执行, 但"path:"符号链接拿不到 先取真实位置
+home-manager switch --flake "path:$(realpath ~/.config/home-manager)#$(uname -m)"
