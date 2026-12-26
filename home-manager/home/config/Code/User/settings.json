@@ -11,4 +11,8 @@
     "workbench.colorTheme": "Dark+",
     "redhat.telemetry.enabled": true,
     "workbench.startupEditor": "none",
+    // 非ASCII字符显示高亮方框
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    // 默认shell
+    "terminal.integrated.defaultProfile.linux": "zsh",
 }

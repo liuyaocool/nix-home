@@ -1,0 +1,58 @@
+{
+    "fori+":{
+        "prefix": "fori+",
+        "body": [
+            "for (let ${i} = ${start}; ${i} < ${len}; ${i}++) {",
+            "\t${body}",
+            "}"
+        ]
+    },
+    "fori-":{
+        "prefix": "fori-",
+        "body": [
+            "for (let ${i} = ${len}-1; ${i} >= ${end}; ${i}--) {",
+            "\t${body}",
+            "}"
+        ]
+    },
+    "fork":{
+        "prefix": "fork",
+        "body": [
+            "for (let ${k} in ${obj}) {",
+            "\t${body}",
+            "}"
+        ]
+    },
+    "if":{
+        "prefix": "iff",
+        "body": [
+            "if (${statement}) {",
+            "\t${body}",
+            "}"
+        ]
+    },
+    "case":{
+        "prefix": "cass",
+        "body": [
+            "case '${p}'",
+            "\t${body}",
+            "\tbreak;"
+        ]
+    },
+    "default":{
+        "prefix": "def",
+        "body": [
+            "default:",
+            "\t${body}",
+            "\tbreak;"
+        ]
+    },
+    "function":{
+        "prefix": "funce",
+        "body": [
+            "function ${name}(e) {",
+            "\t${body}",
+            "}"
+        ]
+    }
+}
