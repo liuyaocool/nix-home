@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+if [ $# -lt 2 ] || [[ ! "$1" =~ ^-?[0-9]+$ ]]; then
+    echo "Usage: $0 <width> <img_path...>"
+    exit 1
+fi
+w="$1"
+shift 1
+
+for file in "$@"; do
+    ffmpeg -i "${file}" -q 6 -vf "scale=${w}:-1" "$(pic_get_out "$file" "icon_${w}")"
+done

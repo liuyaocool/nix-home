@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 video_path"
+    exit 1
+fi
+for file in "$@"; do
+    # 强制指定ts流 且跳过损坏的数据块
+    ffmpeg -fflags +discardcorrupt -f mpegts -i "$file" -c copy "${file}.mp4"
+done

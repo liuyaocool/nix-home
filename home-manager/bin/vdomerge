@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+if [ $# -lt 2 ]; then
+    echo "Usage: $0 <video1> <video2> ..."
+    exit 1
+fi
+
+fn="${1##*/}"
+# remove $1
+# shift 
+
+for f in $@; do
+    echo "file '`pwd`/$f'"
+done > /tmp/ffmpeg_merge_list
+
+ffmpeg -f concat -safe 0 -i /tmp/ffmpeg_merge_list -c copy merge-${fn}
