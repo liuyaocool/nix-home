@@ -4,14 +4,10 @@ if command -v nix >/dev/null 2>&1 && nix --version >/dev/null 2>&1; then
     echo "Nix 已安装"
 else
     curl -L https://nixos.org/nix/install | sh -s -- --daemon
+    # sudo pacman -Syu nix
 fi
-# sudo pacman -Syu nix
-mkdir -p ~/.config/nix
 
-rm ~/.config/nix/nix.conf
 rm -r ~/.config/home-manager
-
-ln -s $PWD/nix/nix.conf ~/.config/nix
 ln -s $PWD/home-manager ~/.config 
 
 sudo systemctl enable --now nix-daemon.socket

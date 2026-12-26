@@ -9,4 +9,3 @@
     substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://cache.nixos.org/
     ```
 4. 首次激活: `./activate`
-
