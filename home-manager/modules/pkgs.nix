@@ -3,6 +3,7 @@
     nixpkgs.config.allowUnfree = true;
 
     home.packages = with pkgs; [
+        source-code-pro
         # 终端
         zsh
         fastfetch

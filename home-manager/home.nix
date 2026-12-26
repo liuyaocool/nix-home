@@ -2,10 +2,12 @@
 {
     imports = [
 		./modules/git.nix
-		#./modules/home.nix
+		./modules/home.nix
+		./modules/input_method.nix
 		./modules/pkgs.nix
 		./modules/shell.nix
 		./modules/vim.nix
+		./modules/waybar.nix
     ];
     
     home.username = "liuyao";

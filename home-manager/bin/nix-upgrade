@@ -4,4 +4,4 @@
 nix flake update --flake ~/.config/home-manager
 
 # 重新构建 == rebuild
-home-manager switch --flake "path:$(realpath ~/.config/home-manager)#$(uname -m)"
+home-manager switch -b backup --flake "path:$(realpath ~/.config/home-manager)#$(uname -m)"
