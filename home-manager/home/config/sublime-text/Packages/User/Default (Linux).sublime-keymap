@@ -10,6 +10,8 @@
 	{ "keys": ["ctrl+shift+up"],   "command": "select_lines", "args": {"forward": false} },
 	{ "keys": ["ctrl+shift+down"], "command": "select_lines", "args": {"forward": true} },
 	{ "keys": ["ctrl+d"],          "command": "duplicate_line" },
+ 	{ "keys": ["ctrl+r"],          "command": "show_panel",   "args": {"panel": "replace", "reverse": false} },
+	{ "keys": ["alt+t"],           "command": "open_foot"},
 
 	{ "keys": ["shift+enter"], "command": "run_macro_file", "args": {"file": "res://Packages/Default/Add Line.sublime-macro"}, "context":
 		[

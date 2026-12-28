@@ -6,6 +6,7 @@
 		./modules/input_method.nix
 		./modules/pkgs.nix
 		./modules/shell.nix
+		./modules/sublime.nix
 		./modules/vim.nix
 		./modules/waybar.nix
     ];
