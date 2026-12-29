@@ -4,9 +4,10 @@
 hl.on("hyprland.start", function () 
     hl.exec_cmd("fcitx5 -d --replace")
     hl.exec_cmd("awww-daemon")
+    hl.exec_cmd("hyprlock")
     hl.exec_cmd("systemctl --user start waybar.service")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("systemctl --user start sunshine")
+    -- hl.exec_cmd("systemctl --user start sunshine")
 end)
 
 hl.on("config.reloaded", function ()

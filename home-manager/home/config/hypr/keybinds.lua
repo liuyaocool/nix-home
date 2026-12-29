@@ -28,6 +28,7 @@ return function(config)
     hl.bind(MOD .. "+ code:61",         hl.dsp.exec_cmd(rofi .. " run -matching prefix -filter \"q-\" -disable-history"))
     hl.bind(MOD .. "+ SHIFT + code:36", hl.dsp.exec_cmd("foot zsh"))
     hl.bind(MOD .. "+ SHIFT + r",       hl.dsp.exec_cmd("hyprctl reload"))
+    hl.bind("SUPER + l",                hl.dsp.exec_cmd("hyprlock"))
 
     -- https://wiki.hypr.land/Configuring/Layouts/Master-Layout/
     -- hl.bind(MOD .. "+ i",        hl.dsp.layout("cycleprev"))
