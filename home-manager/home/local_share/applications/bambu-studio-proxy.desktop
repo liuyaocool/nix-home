@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Bambu Studio Proxy
+Comment=bambu studio proxy
+Exec=env GTK_THEME=Adwaita:dark https_proxy=http://127.0.0.1:9202 /home/liuyao/soft/BambuStudio/AppRun
+Icon=~/soft/BambuStudio/BambuStudio.png
+Terminal=false
+Type=Application
+Categories=Network;FileTransfer;
+StartupNotify=true

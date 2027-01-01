@@ -41,7 +41,7 @@
         wpsoffice-cn
         # chromium
         google-chrome
-        # firefox
+        # firefox-devedition
         nautilus # gnome文件管理器
         rofi
         grim

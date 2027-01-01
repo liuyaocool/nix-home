@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Bambu Studio
+Comment=bambu studio
+Exec=env GTK_THEME=Adwaita:dark /home/liuyao/soft/BambuStudio/AppRun
+Icon=~/soft/BambuStudio/BambuStudio.png
+Terminal=false
+Type=Application
+Categories=Network;FileTransfer;
+StartupNotify=true

@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 {
     imports = [
-		./modules/git.nix
+		# ./modules/git.nix
 		./modules/home.nix
 		./modules/input_method.nix
 		./modules/pkgs.nix
