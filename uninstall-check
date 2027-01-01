@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+echo "====== 以下path请手动删除 ======"
+grep -nEi 'nix|NIX' \
+    ~/.zshrc \
+    ~/.zprofile \
+    ~/.profile \
+    /etc/zshrc \
+    /etc/zsh/zshrc \
+    /etc/bash.bashrc \
+    /etc/bashrc \
+    /etc/profile 2>/dev/null
+
+echo "====== 检查nix安装情况 ======"
+echo "--- nix 程序位置"
+which nix
+echo "--- /nix 目录"
+ls -ld /nix
+echo "--- nix daemon 服务 "
+systemctl list-unit-files | grep nix
+echo "--- nixbld 用户组 "
+getent group nixbld

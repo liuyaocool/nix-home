@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+sudo systemctl stop nix-daemon.service nix-daemon.socket
+sudo systemctl disable nix-daemon.service nix-daemon.socket
+sudo rm -rf /etc/systemd/system/nix-*
+sudo systemctl daemon-reload
+
+sudo rm -rf \
+    /etc/nix \
+    /etc/profile.d/nix.sh \
+    /etc/tmpfiles.d/nix-daemon.conf \
+    /etc/bash.bashrc.backup-before-nix \
+    /etc/bashrc.backup-before-nix \
+    /etc/zshrc.backup-before-nix \
+    /etc/zsh/zshrc.backup-before-nix \
+    /nix
+
+rm -rf \
+    ~/.local/share/nix \
+    ~/.local/state/nix \
+    ~/.cache/nix \
+    ~/.nix-defexpr \
+    ~/.nix-profile \
+    ~/.nix-channels
+
+for i in $(seq 1 32); do
+    sudo userdel nixbld$i 2>/dev/null
+done
+
+sudo groupdel nixbld
+
+./uninstall-check

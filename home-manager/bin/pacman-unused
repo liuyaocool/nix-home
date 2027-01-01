@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+# 查询孤儿包
+orphans=$(pacman -Qdtq 2>/dev/null || true)
+
+if [[ -z "$orphans" ]]; then
+    echo "没有需要清理的孤儿包。"
+    exit 0
+fi
+
+echo "发现以下孤儿包："
+
+printf "%-5s %-30s %-15s %s\n" "No." "Name" "Version" "Description"
+printf '%-5s %-30s %-15s %s\n' "-----" "------------------------------" "---------------" "------------------------------"
+
+i=1
+while IFS= read -r pkg; do
+    pacman -Qi "$pkg" | awk -v i="$i" '
+        /^Name[[:space:]]*:/ {
+            name = substr($0, index($0, ":") + 2)
+        }
+        /^Version[[:space:]]*:/ {
+            version = substr($0, index($0, ":") + 2)
+        }
+        /^Description[[:space:]]*:/ {
+            desc = substr($0, index($0, ":") + 2)
+        }
+        END {
+            printf "\033[32m%-5d\033[0m %-30s \033[37m%-15s\033[0m %s\n", i, name, version, desc
+        }
+    '
+    ((i++))
+done <<< "$orphans"

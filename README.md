@@ -1,20 +1,14 @@
 # 安装
 
-1. `./install`
-    - 重启服务 `sudo systemctl restart nix-daemon.service`
-2. 重新登录后 校验 `nix --version`
-3. `/etc/nix/nix.conf` 中添加
-    ```conf
-    experimental-features = nix-command flakes
-    # substituters = https://cache.nixos.org/
-    substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=10 https://mirrors.ustc.edu.cn/nix-channels/store?priority=20
-    ```
-4. 首次激活: `./activate`
-5. 安装的时候如果设置了代理， 代理会自动加到服务里， 则需修改以下文件去除代理
-    - `sudo vim /etc/systemd/system/nix-daemon.service.d/override.conf`
-6. 删除旧的，统一指向github仓库
+- 安装nix: `./install`
+- 安装配置文件的程序: `./home-manager/bin/nix-rebuild`
+    - 后续改配置装文件 执行这条命令即可
+- 重启服务 `sudo systemctl restart nix-daemon.service`
+- 删除旧的，统一指向github仓库
     - `nix registry remove nixpkgs`
     - `nix registry add nixpkgs github:NixOS/nixpkgs/nixpkgs-unstable`
+- 激活(非必需执行)
+    - `nix run ./home-manager#home-manager -- switch --flake ./home-manager#$(uname -m)`
 
 # 修改nix管理的配置文件
 
@@ -64,6 +58,7 @@
     command = "agreety --cmd /bin/sh"
     user = "greeter"
     ```
+4. 开机启动 `sidp systemctl enable greetd`
 
 ## sunshine
 

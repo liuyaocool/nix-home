@@ -5,9 +5,33 @@ if command -v nix >/dev/null 2>&1 && nix --version >/dev/null 2>&1; then
 else
     curl -L https://nixos.org/nix/install | sh -s -- --daemon
     # sudo pacman -Syu nix
+
+    echo "experimental-features = nix-command flakes" | sudo tee -a /etc/nix/nix.conf
+    echo "substituters = https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=10 https://mirrors.ustc.edu.cn/nix-channels/store?priority=20" | sudo tee -a /etc/nix/nix.conf
+    sudo systemctl enable --now nix-daemon.socket
 fi
+
+unset https_proxy
+unset http_proxy
 
 rm -r ~/.config/home-manager
 ln -s $PWD/home-manager ~/.config 
 
-sudo systemctl enable --now nix-daemon.socket
+source /etc/bashrc
+source /etc/zshrc
+
+FILE="/etc/systemd/system/nix-daemon.service.d/override.conf"
+
+if sudo grep -qE '^[[:space:]]*Environment=https_proxy' "$FILE"; then
+    sudo sed -i '/^[[:space:]]*Environment=https_proxy/d' "$FILE"
+    echo "已删除 https_proxy 配置"
+    sudo systemctl daemon-reload
+else
+    echo "不存在 https_proxy 配置，无需处理"
+fi
+
+sudo systemctl restart nix-daemon.service
+
+if ! command -v home-manager >/dev/null 2>&1; then
+    nix run ./home-manager#home-manager -- switch -b backup --flake "path:$(realpath ~/.config/home-manager)#$(uname -m)"
+fi

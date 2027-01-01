@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# 检查参数个数
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <package>"
+    return 1
+fi
+
+pacman -Qi "${1}"
+pactree -r "${1}"

@@ -3,35 +3,63 @@
     nixpkgs.config.allowUnfree = true;
 
     home.packages = with pkgs; [
+        # 字体
         source-code-pro
+        wqy_microhei
+
+        # 桌面环境
+        awww
+        # niri
+        # noctalia
+
         # 终端
         zsh
         fastfetch
         foot
         htop
-        micro
+        # micro
         killall
+        dpkg
+        evtest
+        jq
+        tree
+        imagemagick
+        net-tools
+        nethogs
+        whois
+        wl-clipboard
         unzip
+        unrar
         zip
         _7zz
         smem
         wev
         wget
-        xprop
+        # xprop
+        # alacritty # 终端 nix安装启动报错
 
-        chromium
-        firefox
+        wpsoffice-cn
+        # chromium
+        google-chrome
+        # firefox
+        nautilus # gnome文件管理器
         rofi
         grim
         slurp
         swappy
-        freecad
-        moonlight-qt
-        krita
+        imv
         vscode
-        #sunshine
+        wayvnc
+
+        # sunshine
+        # === openGL: 与宿主机 需要兼容层 ===
+        # obs-studio
+        # moonlight-qt
+        # freecad
+        # krita
     
-        ffmpeg
+        wf-recorder
+        # ffmpeg
         ffmpegthumbnailer
         mpv
     
@@ -42,10 +70,14 @@
         #gnumake
         #go
     
-        # bind             # nslookup:DNS查询
+        bind             # nslookup:DNS查询
         # hyprpolkitagent  # 密码认证弹窗
         # iw               # 无线网卡
-            
+        
+        # ==== sudo
+        # iftop # 网络监控
+        
+
         (ranger.overridePythonAttrs (old: {
             pname = "ranger-fm";
         }))
