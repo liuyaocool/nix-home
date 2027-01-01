@@ -26,3 +26,5 @@ for file in "$@"; do
 	echo end = $end
 	ffmpeg -ss ${start} "${end[@]}" -i ${file} -c copy "$(vdo_get_out "$file" "$add")"
 done
+
+# ffprobe -v error -read_intervals "%+10" -select_streams v:0 -show_frames -show_entries frame=pts_time,pict_type -of csv -sexagesimal sp${fn}-${n}-${1} | grep I

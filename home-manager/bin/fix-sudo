@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# 获取当前用户和 UID
+USER_NAME=$(id -un)
+USER_ID=$(id -u)
+
+# 清除当前 sudo 时间戳
+sudo -k 2>/dev/null
+
+# 使用 root 清除 sudo 时间戳和 faillock 记录
+su - -c "
+    rm -f /run/sudo/ts/$USER_ID
+    faillock --user $USER_NAME --reset
+"
+
+echo "sudo 时间戳和登录失败计数已清理，请重新执行 sudo 命令。"
