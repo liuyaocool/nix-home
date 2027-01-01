@@ -10,13 +10,12 @@ hl.config({
         gaps_out = 2,
         border_size = 2,
         col = {
-            active_border = "0xff00ffff",
+            active_border = "0xffff00ff",
             inactive_border = "0x00000000",
         },
     },
     input = {
         natural_scroll = true,
-        -- left_handed = true,
         follow_mouse = 1,
         mouse_refocus = false,
         float_switch_override_focus = 2,

@@ -38,6 +38,8 @@
         # xprop
         # alacritty # 终端 nix安装启动报错
 
+        fontforge
+        tigervnc
         wpsoffice-cn
         # chromium
         google-chrome
